@@ -1,7 +1,7 @@
 {
- "name": "Çanakkale Turizm Danışma · Şehir Rehberi",
- "short_name": "Çanakkale Rehber",
- "description": "Çanakkale Turizm Danışma Bürosu şehir rehberi: gezilecek yerler, ulaşım, yol tarifi.",
+ "name": "Çanakkale Turizm Atlası · Tourism Atlas of Çanakkale",
+ "short_name": "Çanakkale Atlas",
+ "description": "Çanakkale Turizm Atlası: gezilecek yerler, ulaşım, yol tarifi.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
