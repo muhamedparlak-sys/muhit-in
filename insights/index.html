@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kullanım istatistikleri · Çanakkale Turizm Atlası</title>
+<meta name="description" content="muhit.in Çanakkale Turizm Atlası kullanım istatistikleri: ziyaret, dil, ülke, cihaz ve en çok bakılan yerler.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110d" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fbf6ef;--panel:#fff;--line:#ecdcc8;--text:#2a1a12;--muted:#75604f;--bar:#e05f08;--bar2:#f5c49a;--track:#f3e7d8;--s2:#8a5a3c;--s3:#cdb8a4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110d;--panel:#211913;--line:#3a2c22;--text:#f6ece2;--muted:#bfa995;--bar:#ff9a4d;--bar2:#7a4a26;--track:#30241b;--s2:#c98e66;--s3:#6b5747}}
+:root[data-theme="dark"]{--bg:#17110d;--panel:#211913;--line:#3a2c22;--text:#f6ece2;--muted:#bfa995;--bar:#ff9a4d;--bar2:#7a4a26;--track:#30241b;--s2:#c98e66;--s3:#6b5747}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.4}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;min-height:58px;border-bottom:1px solid var(--line);margin:0 -16px 0;padding:6px 16px}
+.top a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:17px}
+.top img{width:42px;height:42px;border-radius:10px}
+.back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--panel);font-weight:700;font-size:16px}
+h1{margin:22px 0 4px;font-size:clamp(28px,6.5vw,40px);line-height:1.15;letter-spacing:-.5px}
+.date{margin:0 0 18px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px}
+.tile b{display:block;font-size:clamp(36px,7vw,52px);line-height:1;letter-spacing:-1px}
+.tile.big b{color:var(--bar)}
+.tile span{display:block;margin-top:8px;font-size:16.5px;color:var(--muted)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px 20px 18px;margin-top:12px}
+.card h2{margin:0 0 2px;font-size:23px;letter-spacing:-.2px}
+.sub{margin:0 0 14px;font-size:16px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols{display:flex;align-items:flex-end;gap:8px;height:220px;padding-top:28px;border-bottom:2px solid var(--line)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col i{display:block;width:100%;max-width:64px;background:var(--bar);border-radius:4px 4px 0 0}
+.col.part i{background:var(--bar2)}
+.col em{font-style:normal;font-size:16px;font-weight:700;margin-bottom:4px}
+.xl{display:flex;gap:8px;margin-top:6px}
+.xl span{flex:1;min-width:0;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.2}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,var(--lw,150px)) 1fr 44px;align-items:center;gap:10px;font-size:17px}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tr{height:16px;background:var(--track);border-radius:4px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.split{display:flex;gap:2px;height:28px;border-radius:7px;overflow:hidden;margin:4px 0 10px}
+.split i{display:block;height:100%}
+.place-rows{--lw:280px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span::before{content:"";width:13px;height:13px;border-radius:3px;background:var(--c)}
+@media (max-width:760px){.hero{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.place-rows{--lw:200px}}
+@media (max-width:380px){.row{grid-template-columns:1fr 44px;grid-template-areas:"lab v" "tr tr";row-gap:4px}.row .lab{grid-area:lab;white-space:normal}.row .v{grid-area:v}.row .tr{grid-area:tr}}
+@media (max-width:420px){.xl span{font-size:12px}.col em{font-size:14px}.cols{gap:5px}.xl{gap:5px}.row{font-size:16px}.place-rows{--lw:150px}}
+</style>
+<script>try{const t=localStorage.getItem('guide-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../"><img src="../logo.png" alt="">Çanakkale Turizm Atlası</a>
+    <a class="back" href="../">‹ Atlasa dön</a>
+  </header>
+
+  <h1>Kullanım istatistikleri</h1>
+  <p class="date">4 Ekim – 3 Aralık 2026 · son güncelleme 3 Aralık 2026</p>
+
+  <div class="hero">
+    <div class="tile big"><b>494</b><span>ziyaret, 2 ayda</span></div>
+    <div class="tile"><b>%93</b><span>telefondan açıldı</span></div>
+    <div class="tile"><b>7</b><span>dilde kullanıldı</span></div>
+    <div class="tile"><b>121</b><span>en yoğun hafta (16–22 Kasım)</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Haftalık ziyaret</h2>
+    <p class="sub">Açık renkli sütunlar haftanın yalnızca bir kısmını kapsıyor</p>
+    <div class="cols" id="cols" role="img" aria-label="Haftalık ziyaret"></div>
+    <div class="xl" id="xl" aria-hidden="true"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Hangi dilde?</h2><p class="sub">Sitenin açıldığı dil</p><div class="rows" id="lang" style="--lw:110px"></div></section>
+    <section class="card"><h2>Nereden?</h2><p class="sub">Ziyaretçinin bulunduğu ülke</p><div class="rows" id="ctry" style="--lw:110px"></div></section>
+  </div>
+
+  <section class="card">
+    <h2>En çok bakılan yerler</h2>
+    <p class="sub">Tüm dillerdeki ziyaretler toplandı</p>
+    <div class="rows place-rows" id="places"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Cihaz</h2><p class="sub">Ekran türü ve işletim sistemi</p>
+      <div class="split" aria-hidden="true"><i style="width:93.3%;background:var(--bar)"></i><i style="width:5.9%;background:var(--s2)"></i><i style="width:.8%;background:var(--s3)"></i></div>
+      <div class="legend"><span style="--c:var(--bar)">Telefon 461</span><span style="--c:var(--s2)">Bilgisayar 29</span><span style="--c:var(--s3)">Diğer 4</span></div>
+      <div class="split" aria-hidden="true" style="margin-top:18px"><i style="width:54.3%;background:var(--bar)"></i><i style="width:38.9%;background:var(--s2)"></i><i style="width:6.8%;background:var(--s3)"></i></div>
+      <div class="legend"><span style="--c:var(--bar)">Android 268</span><span style="--c:var(--s2)">iPhone 192</span><span style="--c:var(--s3)">Diğer 34</span></div>
+    </section>
+    <section class="card"><h2>Nasıl geldiler?</h2><p class="sub">Siteye ulaşılan yol</p><div class="rows" id="ref" style="--lw:170px"></div></section>
+  </div>
+</div>
+<script>
+/* numbers from the visit counter of the guide (GoatCounter), read on 3 December 2026; update them here by hand */
+const WEEKS = [['5 Eki',16,1],['12 Eki',44],['19 Eki',22],['26 Eki',79],['2 Kas',29],['9 Kas',105],['16 Kas',121],['23 Kas',64],['30 Kas',14,1]];
+const mx = Math.max(...WEEKS.map(w => w[1]));
+document.getElementById('cols').innerHTML = WEEKS.map(([l, v, p]) => '<div class="col' + (p ? ' part' : '') + '" title="' + l + ' haftası: ' + v + '"><em>' + v + '</em><i style="height:' + (v / mx * 86) + '%"></i></div>').join('');
+document.getElementById('xl').innerHTML = WEEKS.map(([l]) => '<span>' + l.replace(' ', '<br>') + '</span>').join('');
+const rows = (id, data) => { const m = Math.max(...data.map(d => d[1]));
+  document.getElementById(id).innerHTML = data.map(([l, v]) => '<div class="row"><span class="lab">' + l + '</span><span class="tr" aria-hidden="true"><i style="width:' + (v / m * 100) + '%"></i></span><span class="v">' + v + '</span></div>').join(''); };
+rows('lang', [['Türkçe',324],['İngilizce',88],['Almanca',41],['İspanyolca',14],['Fransızca',12],['Rusça',7],['Yunanca',3]]);
+rows('ctry', [['Türkiye',384],['İngiltere',60],['Almanya',23],['Fransa',10],['İspanya',5],['Belçika',2]]);
+rows('places', [['Deniz Müzesi ve Çimenlik Kalesi',23],['Aynalı Çarşı',19],['Troya Ören Yeri',17],['Truva Atı Heykeli',16],['Troya Müzesi',11],['Gelibolu şehitlikleri ve anıtları',11],['Kaleler ve anıtlar',11],['Sinagog',10],['Saat Kulesi',9],['Kent Müzesi',9]]);
+rows('ref', [['Doğrudan / QR kod',400],['Google araması',73],['WeChat',11],['Petal Search',3],['Facebook',2]]);
+</script>
+</body>
+</html>
