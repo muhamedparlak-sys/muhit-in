@@ -866,6 +866,7 @@ h1{margin:16px 0 12px;font-size:clamp(29px,7.2vw,40px);line-height:1.15;letter-s
 .actions{display:grid;gap:10px;margin:4px 0 14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:26px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:18.5px;text-decoration:none;text-align:center}
 .btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--accent)}
+footer .insl{display:block;margin-top:10px;color:inherit;font-weight:650}
 footer{margin-top:26px;padding:18px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
 
 .pin{background:none;border:0}
@@ -1006,7 +1007,7 @@ button.btn{width:100%;cursor:pointer}
     <article class="sheet" id="sheet"></article>
   </section>
 
-  <footer data-nosnippet data-i18n="foot"></footer>
+  <footer data-nosnippet><span data-i18n="foot"></span><a class="insl" href="insights/" data-i18n="insL"></a></footer>
   <p class="offnote" id="offnote" hidden></p>
 </div>
 <noscript><p style="padding:16px">This page needs JavaScript.</p></noscript>
@@ -1051,7 +1052,7 @@ button.btn{width:100%;cursor:pointer}
    stop          : optional {lat, lng, name:[...]} bus stop to walk to first
    ===================================================================== */
 const DRAFT  = false;
-const BUILD  = '2026-11-30 b';      /* changed with every new version: an open guide that comes back online reloads itself when this differs */
+const BUILD  = '2026-12-03 a';      /* changed with every new version: an open guide that comes back online reloads itself when this differs */
 const LANGS  = ['en','tr','de','fr','es','bg','ru','el','ar'];
 const XLANGS = ['bg','ru','el','ar'];      /* the languages whose place texts live in XL_ROWS */
 const OFFICE = {lat:40.1498833, lng:26.4024356};
@@ -2098,6 +2099,9 @@ el:{mapsT:'Χάρτες για λήψη', mapTr:'Χάρτης μεταφορών
 ar:{mapsT:'خرائط للتنزيل', mapTr:'خريطة المواصلات', mapCc:'خريطة وسط المدينة', mapDl:'تنزيل للطباعة'}
 };
 Object.keys(UI_MAPS).forEach(l => { if (UI[l]) Object.assign(UI[l], UI_MAPS[l]); });
+/* the link at the foot of every screen to the page of usage statistics (insights/) */
+const UI_INS = {en:{insL:'Usage statistics'}, tr:{insL:'Kullanım istatistikleri'}, de:{insL:'Nutzungsstatistik'}, fr:{insL:'Statistiques d’utilisation'}, es:{insL:'Estadísticas de uso'}, bg:{insL:'Статистика на използването'}, ru:{insL:'Статистика использования'}, el:{insL:'Στατιστικά χρήσης'}, ar:{insL:'إحصاءات الاستخدام'}};
+Object.keys(UI_INS).forEach(l => { if (UI[l]) Object.assign(UI[l], UI_INS[l]); });
 /* ---- photographs ----
    One photograph per place, kept as foto/<place id>.webp. All are freely licensed pictures from Wikimedia Commons;
    the licences ask for the photographer and the licence to be named, which the line under each picture does (foto/KAYNAKLAR.txt lists them all).
